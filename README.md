@@ -1,26 +1,52 @@
-# Base robótica omnidireccional de Printabot
+# Printabot CNC Robotic Base
 
-Esta plataforma combina un chasis diseñado para mecanizado CNC con soportes de servos impresos en 3D. Sus cuatro ruedas Mecanum de 60 mm permiten avanzar, desplazarse lateralmente y girar sobre el sitio. Por ejemplo, la base puede acercarse de lado a una mesa sin cambiar la orientación del frontal.
+I designed this first prototype to test a desktop CNC mill on a practical project. The challenge was to machine a compact chassis that fits four independently driven Mecanum wheels, with 3D-printed TPU mounts holding the servos inside.
 
-<p align="center">
-  <img src="docs/base.png" width="640" alt="Vista de Fusion del chasis montado con las cuatro ruedas Mecanum y la tapa superior">
-</p>
-
-## Cómo funciona
-
-Cada servo acciona una rueda. Los rodillos inclinados a 45° hacen que cada rueda aporte una fuerza longitudinal y otra lateral. Al invertir el sentido de giro de una pareja de ruedas en diagonal, las fuerzas longitudinales se compensan y las laterales se suman. Así se consigue el desplazamiento de lado.
-
-La tapa superior se desmonta con cuatro tornillos para acceder al interior. Los soportes de TPU sujetan los servos al chasis y tienen alojamientos hexagonales para que las tuercas no giren durante el montaje.
+**Project status** — This is the starting point for the mechanical design. I'll build on this version to integrate the control electronics, batteries and sensors, then test the drive system and add new features.
 
 <p align="center">
-  <img src="docs/soportes.png" width="460" alt="Cuatro soportes de servo en Fusion con los alojamientos hexagonales para las tuercas">
+  <img src="docs/base.png" width="540" alt="Assembled robotic base in Fusion, showing the removable top plate and Mecanum wheels">
 </p>
 
-## Archivos de diseño
+## Inside the chassis
 
-| Archivo | Contenido |
+Four screws secure the top plate. Underneath it, a blue spacer sits on the chassis walls. The exploded view shows how the bearing and coupling on each side line up with the wheel and servo. Fasteners are hidden for clarity.
+
+<p align="center">
+  <img src="docs/exploded.png" width="780" alt="Exploded view with the top plate and spacer above the chassis, the bottom plate below it and the wheels pulled out to either side">
+</p>
+
+With the top plate and spacer removed, you can see how the four servo mounts fit between the side walls. This layout will guide the next design changes as I make room for the electronics, batteries and wiring.
+
+<p align="center">
+  <img src="docs/interior.png" width="680" alt="Open chassis showing the four blue servo mounts and the space between them">
+</p>
+
+## How the Mecanum drive works
+
+Each **ST3215 serial bus servo** drives one **60 mm Mecanum wheel** through a coupling. The serial bus lets a controller address each servo individually, so each wheel can turn at a different speed and in either direction.
+
+<p align="center">
+  <img src="docs/drive.png" width="680" alt="One drive assembly with the servo mount, bearing, coupling and angled wheel rollers separated along the axle">
+</p>
+
+The rollers sit at 45° to the wheel axle. As a wheel turns, the rollers let it exert force both along the chassis and sideways. The wheels come in mirrored pairs, so those forces can add up or cancel out.
+
+| Motion | Wheel directions |
 | --- | --- |
-| [Conjunto completo · STEP v30](CAD/Robotic_base_CNC_v30.step) | Abre este modelo en Fusion u otro programa CAD para explorar el montaje y consultar medidas. |
-| [Soportes de servo · Fusion F3D](CAD/Servo_holders_for_TPU_printing_5-40.f3d) | Revisión posterior para impresión en TPU con alojamientos de 5,40 mm entre caras. |
+| Drive forward | All four wheels roll forward. The sideways forces cancel out. |
+| Slide sideways | One diagonal pair rolls forward and the other rolls backward. The sideways forces add up. |
+| Turn in place | The wheels on one side roll forward while the wheels on the other side roll backward. |
 
-La vista general procede de una revisión de Fusion posterior a la v30. El STEP conserva los soportes originales. Para probar el ajuste de las tuercas, imprime primero un soporte del archivo F3D y comprueba que las tuercas entren a presión y queden inmovilizadas antes de imprimir los cuatro.
+For example, the base can slide up to the edge of a workbench while keeping its front pointed in the same direction.
+
+## CAD files
+
+- [Complete assembly · STEP v30](CAD/Robotic_base_CNC_v30.step) — Open this file in Fusion or another CAD application to inspect the assembly and take measurements.
+- [Revised TPU servo mounts · Fusion F3D](CAD/Servo_holders_for_TPU_printing_5-40.f3d) — The nut pockets measure 5.40 mm across the flats. Print one mount first and check that the nuts press in without spinning before printing the other three.
+
+<p align="center">
+  <img src="docs/soportes.png" width="380" alt="Revised TPU servo mounts with hexagonal nut pockets">
+</p>
+
+The assembled view at the top comes from a later Fusion revision. The exploded, interior and drive views were rendered in Blender from the v30 CAD model. The STEP file still contains the original mounts.
