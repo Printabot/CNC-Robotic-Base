@@ -5,7 +5,7 @@ I designed this first prototype to test a desktop CNC mill on a practical projec
 **Project status** — This is the starting point for the mechanical design. I'll build on this version to integrate the control electronics, batteries and sensors, then test the drive system and add new features.
 
 <p align="center">
-  <img src="docs/base.png" width="540" alt="Assembled robotic base in Fusion, showing the removable top plate and Mecanum wheels">
+  <img src="docs/base.png" width="540" alt="Assembled v38 robotic base with the removable top plate and Mecanum wheels">
 </p>
 
 ## Inside the chassis
@@ -40,13 +40,14 @@ The rollers sit at 45° to the wheel axle. As a wheel turns, the rollers let it 
 
 For example, the base can slide up to the edge of a workbench while keeping its front pointed in the same direction.
 
-## CAD files
+## CAD model
 
-- [Complete assembly · STEP v30](CAD/Robotic_base_CNC_v30.step) — Open this file in Fusion or another CAD application to inspect the assembly and take measurements.
-- [Revised TPU servo mounts · Fusion F3D](CAD/Servo_holders_for_TPU_printing_5-40.f3d) — The nut pockets measure 5.40 mm across the flats. Print one mount first and check that the nuts press in without spinning before printing the other three.
+[Download the complete assembly · STEP v38](CAD/Robotic_base_CNC%20v38.step)
+
+Open the STEP file in Fusion or another CAD application to inspect the assembly and take measurements. All four mounts are included under `Servo_holders - for TPU printing`. Print one mount first and check that the nuts press into the hexagonal pockets without spinning before printing the other three.
 
 <p align="center">
   <img src="docs/soportes.png" width="380" alt="Revised TPU servo mounts with hexagonal nut pockets">
 </p>
 
-The assembled view at the top comes from a later Fusion revision. The exploded, interior and drive views were rendered in Blender from the v30 CAD model. The STEP file still contains the original mounts.
+All views were rendered in Blender from the v38 STEP assembly exported from Autodesk Fusion.
